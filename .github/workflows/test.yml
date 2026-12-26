@@ -15,6 +15,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      # Spark 3.5 cannot start on the newer Java that the runner uses by default.
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Setup just
         uses: extractions/setup-just@v3
 
